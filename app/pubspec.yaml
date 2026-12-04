@@ -1,7 +1,7 @@
 name: hms_practice
 description: "HMS Daily Practice — ແອັບຝຶກຊ້ອມສຽງປະຈຳວັນ ວົງ Hmong Mountains Song"
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
@@ -19,6 +19,7 @@ dependencies:
   share_plus: ^10.1.4
   path_provider: ^2.1.4
   wakelock_plus: ^1.2.8
+  image_picker: ^1.1.2
 
 dev_dependencies:
   flutter_test:

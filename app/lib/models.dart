@@ -121,6 +121,7 @@ class CompleteResult {
 
 class TeamMember {
   final String userId, displayName, role;
+  final String? avatarUrl;
   final bool done;
   final DateTime? completedAt;
   final int streak, cheers;
@@ -128,6 +129,7 @@ class TeamMember {
   TeamMember.fromJson(Map<String, dynamic> j)
       : userId = j['user_id'] as String,
         displayName = j['display_name'] as String,
+        avatarUrl = j['avatar_url'] as String?,
         role = j['role'] as String? ?? 'member',
         done = j['done'] as bool? ?? false,
         completedAt = j['completed_at'] == null ? null : DateTime.parse(j['completed_at'] as String).toLocal(),
@@ -138,10 +140,12 @@ class TeamMember {
 
 class LeaderRow {
   final String userId, displayName;
+  final String? avatarUrl;
   final int points, days, streak;
   LeaderRow.fromJson(Map<String, dynamic> j)
       : userId = j['user_id'] as String,
         displayName = j['display_name'] as String,
+        avatarUrl = j['avatar_url'] as String?,
         points = _i(j['points']),
         days = _i(j['days']),
         streak = _i(j['current_streak']);
@@ -171,6 +175,7 @@ class PracticeNote {
 
 class MemberStats {
   final String userId, displayName, username, role;
+  final String? avatarUrl;
   final DateTime createdAt;
   final StreakInfo streak;
   final List<BadgeInfo> badges;
@@ -180,6 +185,7 @@ class MemberStats {
       : userId = j['profile']['id'] as String,
         displayName = j['profile']['display_name'] as String,
         username = j['profile']['username'] as String,
+        avatarUrl = j['profile']['avatar_url'] as String?,
         role = j['profile']['role'] as String,
         createdAt = DateTime.parse(j['profile']['created_at'] as String).toLocal(),
         streak = StreakInfo.fromJson(j['streak'] as Map<String, dynamic>?),
@@ -192,11 +198,13 @@ class MemberStats {
 
 class Member {
   final String id, username, displayName, role;
+  final String? avatarUrl;
   final bool active;
   Member.fromJson(Map<String, dynamic> j)
       : id = j['id'] as String,
         username = j['username'] as String,
         displayName = j['display_name'] as String,
+        avatarUrl = j['avatar_url'] as String?,
         role = j['role'] as String,
         active = j['active'] as bool? ?? true;
 }

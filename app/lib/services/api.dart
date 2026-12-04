@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config.dart';
@@ -143,6 +145,52 @@ class Api {
     await db.from('profiles').update(fields).eq('id', uid!);
   }
 
+  // ---------------- Avatar ----------------
+  static const _avatarBucket = 'avatars';
+
+  /// ອັບຮູບໂປຣໄຟລ໌ໃໝ່ → ບັນທຶກລິ້ງໃສ່ profiles → ລຶບຮູບເກົ່າ. ຄືນລິ້ງໃໝ່.
+  static Future<String> uploadAvatar(Uint8List bytes, {required String extension}) async {
+    final me = uid!;
+    final ext = extension.toLowerCase().replaceAll('.', '');
+    final mime = switch (ext) {
+      'png' => 'image/png',
+      'webp' => 'image/webp',
+      _ => 'image/jpeg',
+    };
+    final fileExt = mime == 'image/jpeg' ? 'jpg' : ext;
+    // ຊື່ໄຟລ໌ໃໝ່ທຸກເທື່ອ ເພື່ອບໍ່ໃຫ້ໂທລະສັບສະແດງຮູບເກົ່າທີ່ cache ໄວ້
+    final name = '${DateTime.now().millisecondsSinceEpoch}.$fileExt';
+    final path = '$me/$name';
+    final bucket = db.storage.from(_avatarBucket);
+    await bucket.uploadBinary(
+      path,
+      bytes,
+      fileOptions: FileOptions(contentType: mime, cacheControl: '31536000', upsert: false),
+    );
+    final url = bucket.getPublicUrl(path);
+    await updateMyProfile({'avatar_url': url});
+    await _cleanupAvatars(keep: name);
+    return url;
+  }
+
+  /// ລຶບຮູບໂປຣໄຟລ໌ (ກັບໄປໃຊ້ຕົວອັກສອນຫຍໍ້)
+  static Future<void> removeAvatar() async {
+    await updateMyProfile({'avatar_url': null});
+    await _cleanupAvatars();
+  }
+
+  static Future<void> _cleanupAvatars({String? keep}) async {
+    try {
+      final me = uid!;
+      final bucket = db.storage.from(_avatarBucket);
+      final files = await bucket.list(path: me);
+      final old = files.where((f) => f.name != keep).map((f) => '$me/${f.name}').toList();
+      if (old.isNotEmpty) await bucket.remove(old);
+    } catch (_) {
+      // ລຶບຮູບເກົ່າບໍ່ສຳເລັດກໍບໍ່ເປັນຫຍັງ
+    }
+  }
+
   // ---------------- Admin: Exercises ----------------
   static Future<List<Exercise>> exercises() async {
     final res = await db.from('exercises').select().order('category').order('title');
@@ -189,7 +237,7 @@ class Api {
 
   // ---------------- Admin: Members ----------------
   static Future<List<Member>> members() async {
-    final res = await db.from('profiles').select('id, username, display_name, role, active').order('display_name');
+    final res = await db.from('profiles').select('id, username, display_name, avatar_url, role, active').order('display_name');
     return (res as List).map((e) => Member.fromJson(Map<String, dynamic>.from(e as Map))).toList();
   }
 

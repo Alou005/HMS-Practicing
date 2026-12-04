@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../models.dart';
 import '../services/api.dart';
@@ -24,6 +25,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Map<DateTime, PracticeNote> _notes = {};
   Object? _error;
   int _historyShown = 20;
+  bool _uploading = false;
 
   static const _moods = ['😫', '😕', '😐', '🙂', '😄'];
 
@@ -84,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
                 children: [
                   Row(children: [
-                    Avatar(name: s.displayName, radius: 32),
+                    _profileAvatar(s),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -166,6 +168,100 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
     );
+  }
+
+  // ---------------- ຮູບໂປຣໄຟລ໌ ----------------
+  Widget _profileAvatar(MemberStats s) {
+    final avatar = Avatar(name: s.displayName, url: s.avatarUrl, radius: 36);
+    if (!widget.isMe) return avatar;
+    return GestureDetector(
+      onTap: _uploading ? null : () => _changeAvatar(s),
+      child: Stack(clipBehavior: Clip.none, children: [
+        avatar,
+        if (_uploading)
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: Colors.black38, shape: BoxShape.circle),
+              child: Center(
+                child: SizedBox(
+                    width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white)),
+              ),
+            ),
+          ),
+        Positioned(
+          right: -2,
+          bottom: -2,
+          child: Container(
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: HmsColors.primary,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+            child: const Icon(Icons.photo_camera, size: 15, color: Colors.white),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Future<void> _changeAvatar(MemberStats s) async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.photo_library_outlined),
+            title: const Text('ເລືອກຮູບຈາກຄັງຮູບ'),
+            onTap: () => Navigator.pop(ctx, 'gallery'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.photo_camera_outlined),
+            title: const Text('ຖ່າຍຮູບໃໝ່'),
+            onTap: () => Navigator.pop(ctx, 'camera'),
+          ),
+          if (s.avatarUrl != null)
+            ListTile(
+              leading: const Icon(Icons.delete_outline, color: HmsColors.danger),
+              title: const Text('ລຶບຮູບໂປຣໄຟລ໌', style: TextStyle(color: HmsColors.danger)),
+              onTap: () => Navigator.pop(ctx, 'remove'),
+            ),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
+    if (choice == null || !mounted) return;
+
+    try {
+      if (choice == 'remove') {
+        setState(() => _uploading = true);
+        await Api.removeAvatar();
+        if (mounted) showSnack(context, 'ລຶບຮູບໂປຣໄຟລ໌ແລ້ວ');
+      } else {
+        final picked = await ImagePicker().pickImage(
+          source: choice == 'camera' ? ImageSource.camera : ImageSource.gallery,
+          preferredCameraDevice: CameraDevice.front,
+          maxWidth: 512,
+          maxHeight: 512,
+          imageQuality: 80,
+        );
+        if (picked == null || !mounted) return;
+        setState(() => _uploading = true);
+        final bytes = await picked.readAsBytes();
+        final name = picked.name;
+        final dot = name.lastIndexOf('.');
+        final ext = dot >= 0 ? name.substring(dot + 1) : 'jpg';
+        await Api.uploadAvatar(bytes, extension: ext);
+        if (mounted) showSnack(context, 'ອັບເດດຮູບໂປຣໄຟລ໌ແລ້ວ 🎉');
+      }
+      await _load();
+      await widget.onSettingsChanged?.call();
+    } catch (e) {
+      if (mounted) showSnack(context, friendlyError(e), error: true);
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
   }
 
   Widget _historyTile(PracticeLog l) {

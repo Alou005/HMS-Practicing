@@ -85,6 +85,12 @@ String friendlyError(Object e) {
   if (s.contains('too_many_requests')) return 'ລອງຫຼາຍເທື່ອເກີນໄປ — ກະລຸນາລໍຖ້າ 10 ນາທີແລ້ວລອງໃໝ່';
   if (s.contains('function_error_404')) return 'Server ຍັງບໍ່ພ້ອມ (ຍັງບໍ່ໄດ້ Deploy function signup)';
   if (s.contains('not_practiced_yet')) return 'ໝູ່ຄົນນີ້ຍັງບໍ່ທັນຊ້ອມມື້ນີ້';
+  if (s.contains('Bucket not found')) return 'Server ຍັງບໍ່ພ້ອມ (ຍັງບໍ່ໄດ້ແລ່ນ 004_avatars.sql)';
+  if (s.contains('exceeded the maximum allowed size') || s.contains('Payload too large')) {
+    return 'ຮູບໃຫຍ່ເກີນໄປ — ກະລຸນາເລືອກຮູບອື່ນ';
+  }
+  if (s.contains('mime type') || s.contains('invalid_mime_type')) return 'ຮອງຮັບສະເພາະໄຟລ໌ຮູບ JPG, PNG ຫຼື WEBP';
+  if (s.contains('profiles_avatar_url_check')) return 'ລິ້ງຮູບບໍ່ຖືກຕ້ອງ';
   if (s.contains('SocketException') || s.contains('Failed host lookup') || s.contains('ClientException')) {
     return 'ເຊື່ອມຕໍ່ອິນເຕີເນັດບໍ່ໄດ້ — ກະລຸນາກວດເນັດແລ້ວລອງໃໝ່';
   }

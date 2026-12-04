@@ -6,8 +6,9 @@ import '../utils/lao.dart';
 /// ຮູບໂປຣໄຟລ໌ແບບຕົວອັກສອນຫຍໍ້ ພ້ອມສີປະຈຳຕົວ
 class Avatar extends StatelessWidget {
   final String name;
+  final String? url;
   final double radius;
-  const Avatar({super.key, required this.name, this.radius = 22});
+  const Avatar({super.key, required this.name, this.url, this.radius = 22});
 
   static const _palette = [
     Color(0xFF6C3BD1), Color(0xFFFF8A00), Color(0xFF2EB872), Color(0xFF3FA9F5),
@@ -19,11 +20,28 @@ class Avatar extends StatelessWidget {
     final trimmed = name.trim();
     final initial = trimmed.isEmpty ? '?' : String.fromCharCodes(trimmed.runes.take(1));
     final color = _palette[trimmed.hashCode.abs() % _palette.length];
-    return CircleAvatar(
+    final fallback = CircleAvatar(
       radius: radius,
       backgroundColor: color,
       child: Text(initial,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: radius * 0.85)),
+    );
+    final u = url;
+    if (u == null || u.isEmpty) return fallback;
+    final px = (radius * 2 * MediaQuery.devicePixelRatioOf(context)).round();
+    return ClipOval(
+      child: SizedBox(
+        width: radius * 2,
+        height: radius * 2,
+        child: Image.network(
+          u,
+          fit: BoxFit.cover,
+          cacheWidth: px,
+          gaplessPlayback: true,
+          loadingBuilder: (_, child, progress) => progress == null ? child : fallback,
+          errorBuilder: (_, __, ___) => fallback,
+        ),
+      ),
     );
   }
 }

@@ -252,3 +252,10 @@ shorebird release android --artifact apk      # ສ້າງ APK ທີ່ແຈ
 ຕໍ່ໄປເມື່ອແກ້ໂຄດ Dart (ໜ້າຕາ/ຟັງຊັນ): `shorebird patch android` → ສະມາຊິກປິດ-ເປີດແອັບ 2 ເທື່ອ ກໍໄດ້ເວີຊັນໃໝ່.
 ສິ່ງທີ່ຍັງຕ້ອງສ້າງ APK ໃໝ່: ໄອຄອນ, ຮູບ/Font (assets), package ທີ່ມີໂຄດ Android, ປ່ຽນລຸ້ນ Flutter
 → ປ່ຽນ `version:` ໃນ pubspec.yaml (ເຊັ່ນ 1.0.1+2) ແລ້ວ `shorebird release android --artifact apk` ໃໝ່.
+
+## 🆕 ອັບເດດ v1.3 — ຮູບໂປຣໄຟລ໌
+- ກົດທີ່ຮູບວົງມົນໃນໜ້າ **ໂປຣໄຟລ໌** → ເລືອກຮູບຈາກຄັງຮູບ / ຖ່າຍຮູບ / ລຶບຮູບ
+- ຮູບຖືກຫຍໍ້ເປັນ 512px ອັດຕະໂນມັດ ແລະ ຂຶ້ນໃນໜ້າທີມ, ອັນດັບ ແລະ Admin → ສະມາຊິກ
+- Server: ແລ່ນ `supabase/migrations/004_avatars.sql` ໃນ SQL Editor ເທື່ອດຽວ
+- ເພີ່ມແພັກເກດ `image_picker` → **ຕ້ອງສ້າງ release ໃໝ່** (patch ໃຊ້ບໍ່ໄດ້):
+  `shorebird release android --artifact apk` (ເວີຊັນ 1.0.1+2) ແລ້ວສົ່ງ APK ໃໝ່

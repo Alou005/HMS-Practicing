@@ -141,7 +141,7 @@ class _TeamScreenState extends State<TeamScreen> {
                   for (final m in _today)
                     ListTile(
                       onTap: () => _openMember(m.userId),
-                      leading: Avatar(name: m.displayName),
+                      leading: Avatar(name: m.displayName, url: m.avatarUrl),
                       title: Text(m.displayName + (m.userId == widget.me ? ' (ຂ້ອຍ)' : ''),
                           style: const TextStyle(fontWeight: FontWeight.w600)),
                       subtitle: Text(m.done
@@ -180,7 +180,7 @@ class _TeamScreenState extends State<TeamScreen> {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Avatar(name: _board[i].displayName, radius: 20),
+                          Avatar(name: _board[i].displayName, url: _board[i].avatarUrl, radius: 20),
                         ]),
                       ),
                       title: Text(_board[i].displayName, style: const TextStyle(fontWeight: FontWeight.w600)),

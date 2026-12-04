@@ -165,7 +165,7 @@ class _MembersAdminState extends State<MembersAdmin> {
                     Card(
                       margin: const EdgeInsets.only(bottom: 8),
                       child: ListTile(
-                        leading: Opacity(opacity: m.active ? 1 : 0.4, child: Avatar(name: m.displayName)),
+                        leading: Opacity(opacity: m.active ? 1 : 0.4, child: Avatar(name: m.displayName, url: m.avatarUrl)),
                         title: Text(m.displayName,
                             style: TextStyle(
                                 fontWeight: FontWeight.w600, color: m.active ? null : HmsColors.muted)),
