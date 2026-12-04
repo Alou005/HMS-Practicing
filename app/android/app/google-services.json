@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "219925202455",
+    "project_id": "hmong-mountain-song---hms",
+    "storage_bucket": "hmong-mountain-song---hms.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219925202455:android:eb2a374a389ed9b257be52",
+        "android_client_info": {
+          "package_name": "la.hms.hms_practice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBg16DyhGv9_W351NRLbIKctsHjbJCoqn0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

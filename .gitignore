@@ -1,0 +1,17 @@
+﻿**/build/
+**/.dart_tool/
+**/.gradle/
+**/.idea/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+app/android/local.properties
+app/android/key.properties
+*.keystore
+*.jks
+node_modules/
+supabase/migrations/002_cron.sql
+supabase/.temp/
+.env*
+*firebase-adminsdk*.json
+**/service-account*.json

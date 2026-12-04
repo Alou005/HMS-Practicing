@@ -1,0 +1,59 @@
+name: hms_practice
+description: "HMS Daily Practice — ແອັບຝຶກຊ້ອມສຽງປະຈຳວັນ ວົງ Hmong Mountains Song"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+  firebase_core: ^3.6.0
+  firebase_messaging: ^15.1.3
+  flutter_local_notifications: ^18.0.1
+  youtube_player_iframe: ^5.2.1
+  google_fonts: ^6.2.1
+  confetti: ^0.8.0
+  share_plus: ^10.1.4
+  path_provider: ^2.1.4
+  wakelock_plus: ^1.2.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/logo_full.png
+    - shorebird.yaml
+  fonts:
+    # ⚠️ ວາງໄຟລ໌ Font (ເຊັ່ນ Lao_Ketmany2) ໄວ້ທີ່ assets/fonts/ ແລະ ປ່ຽນຊື່ເປັນ hms_lao.ttf
+    - family: HmsLao
+      fonts:
+        - asset: assets/fonts/hms_lao.ttf
+
+# ໄອຄອນແອັບ — Run:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/branding/app_icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/branding/app_icon_foreground.png"
+  min_sdk_android: 23
+
+# ໜ້າໂຫຼດ (Splash) — Run:  dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/branding/logo_full.png
+  android: true
+  ios: true
+  android_12:
+    color: "#FFFFFF"
+    image: assets/branding/splash_android12.png
